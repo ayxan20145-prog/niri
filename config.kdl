@@ -8,6 +8,10 @@
 // https://niri-wm.github.io/niri/Configuration:-Input
 prefer-no-csd
 
+environment {
+    DISPLAY ":0"
+}
+
 cursor {
     xcursor-theme "Bibata-Modern-Classic"
     xcursor-size 19
@@ -278,7 +282,7 @@ layout {
 spawn-sh-at-startup "swaybg -i ~/Pictures/wallpaper.jpeg"
 spawn-at-startup "waybar"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-at-startup "mako"
+spawn-at-startup "swaync"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -373,8 +377,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+D hotkey-overlay-title="Run an Application: wofi" { spawn-sh "wofi --show drun"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+E hotkey-overlay-title="Open a File manager: nemo" { spawn "nemo"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
